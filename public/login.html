@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1748a4" />
+    <title>Sign In & Register · StuHelper</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/login.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script src="assets/js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <header class="auth-topbar">
+      <a class="auth-brand" href="login.html" aria-label="StuHelper Student Workspace">
+        <img src="assets/images/stuhelper-logo.png" alt="StuHelper — Study Smart. Achieve More." />
+      </a>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-showcase">
+        <div>
+          <span class="eyebrow">STUHELPER STUDENT WORKSPACE</span>
+          <h1>Everything you need to study smarter.</h1>
+          <p>
+            Track your tuition syllabus, homework deadlines, fees and attendance, merge or edit PDFs locally, and stay
+            focused with built-in study tools.
+          </p>
+
+          <div class="workspace-preview-grid">
+            <div class="wp-card">
+              <div class="wp-card-head">
+                <div class="wp-icon">☷</div>
+                <span class="wp-pill">Live Tracker</span>
+              </div>
+              <strong>Syllabus & Subjects</strong>
+              <small>Chapter-wise progress tracking for every class.</small>
+            </div>
+            <div class="wp-card">
+              <div class="wp-card-head">
+                <div class="wp-icon">✓</div>
+                <span class="wp-pill">Deadlines</span>
+              </div>
+              <strong>Assignments & Tasks</strong>
+              <small>Never miss practical files, submissions, or exam dates.</small>
+            </div>
+            <div class="wp-card">
+              <div class="wp-card-head">
+                <div class="wp-icon">▤</div>
+                <span class="wp-pill">100% Offline</span>
+              </div>
+              <strong>PDF & Image Studio</strong>
+              <small>Merge PDFs, convert DOCX/Images, and resize photos fast.</small>
+            </div>
+            <div class="wp-card">
+              <div class="wp-card-head">
+                <div class="wp-icon">◷</div>
+                <span class="wp-pill">Pomodoro</span>
+              </div>
+              <strong>Focus Timer & Notes</strong>
+              <small>Deep-work timer with ambient sound & rich study notes.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="wp-banner">
+          <div>
+            <strong>Unique Student ID & Contact</strong>
+            <span>Each email & phone number is strictly bound to one account.</span>
+          </div>
+          <span style="font-size: 20px">🛡️</span>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <div class="role-switch" role="tablist">
+          <button type="button" class="role-btn active" id="roleStudentBtn">🎓 Student Portal</button>
+          <button type="button" class="role-btn" id="roleAdminBtn">🛡️ Admin Login</button>
+        </div>
+
+        <div id="authAlert" class="auth-msg" role="alert"></div>
+
+        <!-- STUDENT PANEL -->
+        <div id="studentPortal">
+          <div class="sub-tabs" id="studentSubTabs">
+            <button type="button" class="sub-tab active" id="tabLogin">Student Login</button>
+            <button type="button" class="sub-tab" id="tabRegister">New Student Register</button>
+          </div>
+
+          <!-- Student Login Form -->
+          <form id="studentLoginForm" class="auth-form">
+            <div class="auth-field">
+              <label for="stuLoginId">Email or 10-Digit Mobile Number</label>
+              <input
+                class="field"
+                id="stuLoginId"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="student@example.com or 9876543210"
+              />
+            </div>
+            <div class="auth-field">
+              <label for="stuLoginPass">Password</label>
+              <div class="pw-wrap">
+                <input
+                  class="field"
+                  id="stuLoginPass"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Password"
+                /><button
+                  type="button"
+                  class="pw-eye"
+                  data-target="stuLoginPass"
+                  aria-label="Toggle password visibility"
+                >
+                  👁️
+                </button>
+              </div>
+            </div>
+            <button class="btn" type="submit" style="width: 100%; margin-top: 4px">Sign In to Workspace →</button>
+            <div style="text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px">
+              New student?
+              <a href="#" id="switchToRegLink" style="color: #1748a4; font-weight: 700">Create Student Account</a>
+            </div>
+          </form>
+
+          <!-- Student Registration Form -->
+          <form id="studentRegisterForm" class="auth-form hidden">
+            <div class="auth-row">
+              <div class="auth-field">
+                <label for="regName">Full Name *</label>
+                <input class="field" id="regName" type="text" required placeholder="Your Name" />
+              </div>
+              <div class="auth-field">
+                <label for="regRoll">Roll Number / Student ID *</label>
+                <input class="field" id="regRoll" type="text" required placeholder="Roll Number" />
+              </div>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label for="regCourse">Course / Stream *</label>
+                <input class="field" id="regCourse" type="text" required placeholder="Course / Stream" />
+              </div>
+              <div class="auth-field">
+                <label for="regSem">Semester / Year *</label>
+                <select class="field" id="regSem" required>
+                  <option value="1st Semester">1st Semester (Year 1)</option>
+                  <option value="2nd Semester">2nd Semester (Year 1)</option>
+                  <option value="3rd Semester">3rd Semester (Year 2)</option>
+                  <option value="4th Semester">4th Semester (Year 2)</option>
+                  <option value="5th Semester">5th Semester (Year 3)</option>
+                  <option value="6th Semester">6th Semester (Year 3)</option>
+                  <option value="7th Semester">7th Semester (Year 4)</option>
+                  <option value="8th Semester">8th Semester (Year 4)</option>
+                </select>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="regEmail">Email Address (Unique) *</label>
+              <input class="field" id="regEmail" type="email" required autocomplete="email" placeholder="Your Email" />
+            </div>
+            <div class="auth-field">
+              <label for="regPhone">Mobile Number (Unique) *</label>
+              <div class="phone-wrap">
+                <span>+91</span>
+                <input id="regPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="Number" />
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="regPass">Create Password (min 8 characters) *</label>
+              <div class="pw-wrap">
+                <input
+                  class="field"
+                  id="regPass"
+                  type="password"
+                  minlength="8"
+                  required
+                  autocomplete="new-password"
+                  placeholder="Password"
+                /><button type="button" class="pw-eye" data-target="regPass" aria-label="Toggle password visibility">
+                  👁️
+                </button>
+              </div>
+            </div>
+            <button class="btn" type="submit" style="width: 100%; margin-top: 4px">
+              Create Account & Enter Workspace →
+            </button>
+          </form>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="adminPortal" class="hidden">
+          <div style="margin-bottom: 16px">
+            <h2 style="margin: 0 0 4px; font: 800 19px Manrope">Administrator Sign In</h2>
+            <p style="margin: 0; font-size: 12px; color: var(--muted)">
+              Dedicated Admin Console — library books/PDFs, student requests & analytics.
+            </p>
+          </div>
+          <form id="adminLoginForm" class="auth-form">
+            <div class="auth-field">
+              <label for="adminEmail">Admin Email</label>
+              <input class="field" id="adminEmail" type="email" required placeholder="Enter admin email" />
+            </div>
+            <div class="auth-field">
+              <label for="adminPass">Admin Password</label>
+              <div class="pw-wrap">
+                <input
+                  class="field"
+                  id="adminPass"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Password"
+                /><button type="button" class="pw-eye" data-target="adminPass" aria-label="Toggle password visibility">
+                  👁️
+                </button>
+              </div>
+            </div>
+            <button class="btn" type="submit" style="width: 100%; margin-top: 4px">Sign In to Admin Console 🛡️</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/js/pages/login.js"></script>
+  </body>
+</html>

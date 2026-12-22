@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Console · StuHelper</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script src="assets/js/core/pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="app-container" id="app" style="display: none">
+      <aside class="sidebar">
+        <div class="logo">
+          <img class="brand-logo-image" src="assets/images/stuhelper-logo.png" alt="StuHelper Admin" />
+        </div>
+        <nav id="nav"><p class="nav-label">ADMINISTRATION</p></nav>
+        <div class="sidebar-bottom">
+          <a class="nav-item" href="index.html?preview=student"><span class="nav-icon">👁️</span>Student View</a
+          ><a class="nav-item" href="#" id="out"><span class="nav-icon">🚪</span>Sign out</a>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h3>StuHelper Admin Console</h3>
+            <p id="who"></p>
+          </div>
+          <button class="btn secondary" id="refresh">↻ Refresh</button>
+        </header>
+        <div id="view"><div class="skel">Loading…</div></div>
+      </main>
+    </div>
+    <dialog id="dlg" class="app-dialog">
+      <form id="editForm">
+        <div class="dialog-head"><h2 id="dlgTitle" style="margin: 0">Edit</h2></div>
+        <div id="dlgBody" class="gap"></div>
+        <div class="row" style="justify-content: flex-end; margin-top: 6px">
+          <button type="button" class="btn ghost" id="dlgCancel">Cancel</button
+          ><button class="btn" id="dlgSave">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="assets/js/pages/admin.js"></script>
+  </body>
+</html>

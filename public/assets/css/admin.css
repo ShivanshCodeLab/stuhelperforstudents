@@ -1,0 +1,245 @@
+.g2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.gap {
+  display: grid;
+  gap: 11px;
+}
+.r2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bdg {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e0e7ff;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+.bdg.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+.bdg.bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.bdg.warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+.bdg.mute {
+  background: #eef0f6;
+  color: #6b7280;
+}
+.bar {
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: 4px 0 12px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1748a4, #3b82f6);
+}
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font:
+    700 13px Manrope,
+    sans-serif;
+  color: #fff;
+  background: #047857;
+  z-index: 99;
+  display: none;
+  max-width: calc(100vw - 36px);
+}
+.toast.err {
+  background: #b91c1c;
+}
+.gate {
+  max-width: 380px;
+  margin: 12vh auto;
+  padding: 0 16px;
+}
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sm {
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+}
+.gate .panel {
+  min-width: 0;
+  overflow: hidden;
+}
+.gate .gap {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gate img {
+  max-width: 100%;
+  height: auto;
+  max-height: 90px;
+  object-fit: contain;
+  justify-self: start;
+}
+.gate .field,
+.gate .btn {
+  width: 100%;
+  box-sizing: border-box;
+}
+.lbl {
+  display: grid;
+  gap: 4px;
+}
+.lbl > span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.item .grow {
+  flex: 1;
+  min-width: 0;
+}
+.item h4 {
+  margin: 0 0 3px;
+  font: 700 13.5px Manrope;
+  overflow-wrap: anywhere;
+}
+.item p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.chip2 {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: 700 12px inherit;
+  cursor: pointer;
+  color: inherit;
+}
+.chip2.on {
+  background: #1748a4;
+  color: #fff;
+  border-color: #1748a4;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tools .field {
+  flex: 1;
+  min-width: 150px;
+  width: auto;
+}
+.attn {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.skel {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--muted);
+}
+#nav {
+  display: block;
+}
+@media (max-width: 900px) {
+  .g2 {
+    grid-template-columns: 1fr;
+  }
+}
+/* The shared stylesheet hides the sidebar off-screen on phones (needs the student menu button, which admin does not have). Keep the admin menu visible as a scrollable bar instead. */
+@media (max-width: 700px) {
+  .sidebar {
+    position: relative !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-basis: auto !important;
+    padding: 12px 14px !important;
+    box-shadow: none !important;
+  }
+  .sidebar .logo {
+    margin: 0 0 8px !important;
+  }
+  .sidebar nav {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .sidebar .nav-label {
+    display: none;
+  }
+  .sidebar .nav-item {
+    white-space: nowrap;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .sidebar-bottom {
+    display: flex !important;
+    margin-top: 8px !important;
+    gap: 6px;
+  }
+  .sidebar-bottom .nav-item {
+    font-size: 11px;
+  }
+  .main-content {
+    padding: 16px 14px 40px !important;
+  }
+  .r2 {
+    grid-template-columns: 1fr;
+  }
+  .item {
+    flex-direction: column;
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
